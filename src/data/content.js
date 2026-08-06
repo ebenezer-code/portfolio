@@ -26,7 +26,7 @@ export const facts = [
 
 export const experience = [
   {
-    date: '2025 — NOW',
+    date: 'JAN 2025 — NOW',
     title: 'Co-founder & Frontend Engineer',
     company: 'Land Reserve Protocol',
     link: 'https://lrprotocol.com/',
@@ -50,7 +50,7 @@ export const experience = [
     ],
   },
   {
-    date: '2024 — 2025',
+    date: 'MAR 2024 — SEP 2025',
     title: 'Frontend Engineer',
     company: 'Scaritel — Remote',
     bullets: [
@@ -60,7 +60,7 @@ export const experience = [
     ],
   },
   {
-    date: '2023',
+    date: 'MAY 2023 - DEC 2023',
     title: 'Frontend Engineer',
     company: 'Automagic — Remote',
     bullets: [
@@ -70,7 +70,7 @@ export const experience = [
     ],
   },
   {
-    date: '2020 — 2021',
+    date: 'FEB 2020 — NOV 2021',
     title: 'Frontend Engineer (Intern)',
     company: 'Dira Labs — Remote',
     bullets: [
