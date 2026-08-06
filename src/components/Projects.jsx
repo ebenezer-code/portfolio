@@ -1,8 +1,33 @@
-import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { projects } from '../data/content'
 
 export default function Projects() {
+  const wrapRef = useRef(null)
+  const trackRef = useRef(null)
+  const [distance, setDistance] = useState(0)
+
+  // Measure how far the track needs to travel so its last card just clears the viewport.
+  useEffect(() => {
+    function measure() {
+      if (!trackRef.current) return
+      const trackWidth = trackRef.current.scrollWidth
+      const viewportWidth = window.innerWidth
+      setDistance(Math.max(trackWidth - viewportWidth + 64, 0))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+
+  // Outer wrapper is tall (100vh + distance); scrolling through it drives the horizontal move.
+  const { scrollYProgress } = useScroll({
+    target: wrapRef,
+    offset: ['start start', 'end end'],
+  })
+  const xRaw = useTransform(scrollYProgress, [0, 1], [0, -distance])
+  const x = useSpring(xRaw, { stiffness: 120, damping: 24, mass: 0.6 })
+
   return (
     <section id="projects" className="section" style={{ paddingLeft: 0, paddingRight: 0 }}>
       <div className="container section-head">
@@ -10,29 +35,21 @@ export default function Projects() {
         <h2 className="section-title">Selected work</h2>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          gap: 28,
-          overflowX: 'auto',
-          padding: '12px var(--gutter) 40px',
-          scrollSnapType: 'x mandatory',
-        }}
-        className="project-track"
-      >
-        {projects.map((p, i) => (
-          <ProjectCard key={p.title} project={p} delay={i * 0.06} />
-        ))}
+      <div ref={wrapRef} style={{ height: `calc(100vh + ${distance}px)`, position: 'relative' }}>
+        <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+          <motion.div
+            ref={trackRef}
+            style={{ display: 'flex', gap: 28, paddingLeft: 'var(--gutter)', paddingRight: 'var(--gutter)', x }}
+          >
+            {projects.map((p, i) => (
+              <ProjectCard key={p.title} project={p} delay={i * 0.06} />
+            ))}
+          </motion.div>
+        </div>
       </div>
-
-      <style>{`
-        .project-track { scrollbar-width: thin; }
-        .project-track::-webkit-scrollbar { height: 8px; }
-      `}</style>
     </section>
   )
 }
-
 function ProjectCard({ project, delay }) {
   const ref = useRef(null)
   const mx = useMotionValue(0.5)
@@ -62,7 +79,6 @@ function ProjectCard({ project, delay }) {
       onMouseLeave={onMouseLeave}
       style={{
         flex: '0 0 min(82vw, 480px)',
-        scrollSnapAlign: 'start',
         perspective: 800,
       }}
     >
