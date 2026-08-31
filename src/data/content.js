@@ -70,8 +70,8 @@ export const experience = [
     ],
   },
   {
-    date: 'FEB 2020 — NOV 2021',
-    title: 'Frontend Engineer (Intern)',
+    date: 'FEB 2020 — NOV 2023',
+    title: 'Frontend Engineer',
     company: 'Dira Labs — Remote',
     bullets: [
       'Contributed to frontend development for an event platform using modern JavaScript tooling.',
@@ -123,7 +123,7 @@ export const projects = [
 export const skillGroups = [
   { label: 'Languages', items: ['JavaScript', 'TypeScript', 'Rust'] },
   { label: 'Frontend & Design', items: ['React', 'Next.js', 'HTML/CSS', 'Photoshop', 'Illustrator'] },
-  { label: 'Backend, Data & Auth', items: ['Firebase', 'Node.js', 'Convex', 'Clerk', 'Auth0'] },
+  { label: 'Backend, Data & Auth', items: ['Firebase', 'Node.js', 'Convex', 'Clerk', 'Auth0', 'Prisma ORM'] },
   { label: 'Tools & Process', items: ['Git & GitHub', 'Redux Toolkit', 'React Query', 'Agile'] },
 ]
 
