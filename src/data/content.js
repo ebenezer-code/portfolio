@@ -96,8 +96,8 @@ export const projects = [
     title: 'Secure File Storage',
     desc: 'A full-stack app with encrypted metadata search and secure file workflows, built on Next.js, Convex, and Clerk.',
     tags: ['Next.js', 'Convex', 'Clerk', 'Encryption'],
-    link: 'https://github.com/ebenezer-code/DandLY',
-    linkLabel: 'View code',
+    link: 'https://dand-ly.vercel.app/',
+    linkLabel: 'View Web App',
     color: 'yellow',
   },
   {
